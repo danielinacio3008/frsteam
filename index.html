@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="FordRallyeSport Team — comunidade portuguesa de sim racing, rally e competição virtual.">
+  <title>FordRallyeSport Team | Sim Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #07111f;
+      --panel: #0c1929;
+      --panel-light: #12243a;
+      --blue: #1687ff;
+      --blue-bright: #43a3ff;
+      --muted: #9aabc0;
+      --line: rgba(191, 212, 237, .12);
+      --white: #f4f7fb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+    }
+    h1, h2, h3, .brand-name, .eyebrow, .rank, .stat-number {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+    }
+    a { color: inherit; text-decoration: none; }
+    .navbar {
+      background: rgba(5, 13, 24, .93);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .navbar-brand { position: relative; width: 380px; height: 90px; overflow: hidden; padding: 0; }
+    .brand-logo { position: absolute; top: 50%; left: 0; display: block; width: 100%; height: auto; transform: translateY(-50%); }
+    .navbar .nav-link {
+      color: #c3cfdd;
+      font-size: .82rem;
+      font-weight: 600;
+      padding: .7rem .85rem !important;
+    }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: var(--blue-bright); }
+    .btn-race {
+      border: 0;
+      border-radius: 3px;
+      background: var(--blue);
+      color: white;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      padding: .8rem 1.15rem;
+      text-transform: uppercase;
+      transition: background .2s, transform .2s;
+    }
+    .btn-race:hover { background: #0872e5; color: white; transform: translateY(-2px); }
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 610px;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(5, 13, 24, .97) 0%, rgba(5, 13, 24, .86) 42%, rgba(5, 13, 24, .27) 100%),
+        linear-gradient(0deg, var(--ink), transparent 35%),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85") center 48% / cover;
+    }
+    .hero::after {
+      position: absolute;
+      right: -9%;
+      bottom: 8%;
+      width: 46%;
+      height: 1px;
+      background: var(--blue);
+      box-shadow: 0 0 22px 2px rgba(22, 135, 255, .5);
+      content: "";
+      transform: rotate(-17deg);
+    }
+    .hero-content { position: relative; z-index: 1; padding-top: 5rem; padding-bottom: 5rem; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--blue-bright);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--blue); content: ""; }
+    .hero h1 {
+      max-width: 720px;
+      margin: 1rem 0;
+      font-size: clamp(3.8rem, 8vw, 7.3rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: .83;
+    }
+    .hero h1 span { color: var(--blue-bright); }
+    .hero-copy { max-width: 470px; color: #c2ccda; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .btn-outline-race {
+      border: 1px solid rgba(229, 239, 251, .36);
+      border-radius: 3px;
+      color: white;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      padding: .78rem 1.1rem;
+      text-transform: uppercase;
+    }
+    .btn-outline-race:hover { border-color: var(--blue-bright); color: var(--blue-bright); }
+    .hero-caption {
+      position: absolute;
+      right: max(1.5rem, calc((100vw - 1140px) / 2));
+      bottom: 4.3rem;
+      color: rgba(255,255,255,.62);
+      font-size: .68rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    .quick-stats {
+      position: relative;
+      z-index: 2;
+      margin-top: -1px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #0a1625;
+    }
+    .stat-item { padding: 1.25rem 1.7rem; border-right: 1px solid var(--line); }
+    .stat-number { color: var(--blue-bright); font-size: 2rem; font-weight: 700; line-height: 1; }
+    .stat-label { margin-top: .35rem; color: var(--muted); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+    .section-space { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+    .section-kicker { color: var(--blue-bright); font-size: .7rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .section-title { margin: .45rem 0 0; font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; line-height: .95; }
+    .section-intro { max-width: 470px; color: var(--muted); font-size: .9rem; line-height: 1.75; }
+    .panel {
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel);
+    }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.2rem 1.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-heading h3 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: .04em; }
+    .season-tag { color: var(--muted); font-size: .7rem; letter-spacing: .06em; }
+    .table-racing { --bs-table-bg: transparent; --bs-table-color: #d7e0eb; margin: 0; }
+    .table-racing thead th {
+      padding: .75rem 1rem;
+      border-bottom-color: var(--line);
+      color: #7f91a8;
+      font-size: .64rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .table-racing tbody td { padding: .84rem 1rem; border-color: rgba(191,212,237,.08); font-size: .81rem; vertical-align: middle; }
+    .table-racing tbody tr:last-child td { border-bottom: 0; }
+    .table-racing tbody tr.is-frs { background: rgba(22,135,255,.1); }
+    .table-racing tbody tr.is-frs td:first-child { border-left: 2px solid var(--blue); }
+    .rank { color: #8293a8; font-size: 1.03rem; font-weight: 700; }
+    .team-name { color: #f1f5fa; font-weight: 600; }
+    .points { color: var(--blue-bright); font-weight: 700; }
+    .status { color: #54d89a; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+    .competition-card {
+      position: relative;
+      display: flex;
+      min-height: 210px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: linear-gradient(145deg, #10243a, #0b1726 76%);
+    }
+    .competition-card::after {
+      position: absolute;
+      right: -25px;
+      bottom: -45px;
+      color: rgba(67,163,255,.09);
+      content: attr(data-mark);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 10rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .competition-card > * { position: relative; z-index: 1; }
+    .competition-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(67,163,255,.35);
+      border-radius: 50%;
+      color: var(--blue-bright);
+      font-size: 1.1rem;
+    }
+    .competition-card h3 { margin: 1.5rem 0 .45rem; font-size: 1.45rem; font-weight: 700; }
+    .competition-card p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .competition-link { margin-top: 1.2rem; color: var(--blue-bright); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .community {
+      position: relative;
+      overflow: hidden;
+      padding: 3rem;
+      border: 1px solid rgba(67,163,255,.28);
+      border-radius: 5px;
+      background: linear-gradient(110deg, #102b49, #0c1929 72%);
+    }
+    .community::after {
+      position: absolute;
+      top: -50%;
+      right: 3%;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(67,163,255,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(67,163,255,.035), 0 0 0 70px rgba(67,163,255,.025);
+      content: "";
+    }
+    .community h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; }
+    .community p { max-width: 540px; margin-bottom: 0; color: #bdc9d8; font-size: .9rem; line-height: 1.7; }
+    footer { border-top: 1px solid var(--line); background: #050c15; }
+    .footer-brand { color: white; font-family: "Barlow Condensed", sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .footer-copy, .footer-link { color: var(--muted); font-size: .75rem; }
+    .footer-link:hover { color: var(--blue-bright); }
+    .social-link { display: inline-grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: #c6d1de; }
+    .social-link:hover { border-color: var(--blue); color: var(--blue-bright); }
+    @media (max-width: 767.98px) {
+      .hero { min-height: 570px; background-position: 58% center; }
+      .hero h1 { font-size: clamp(3.6rem, 16vw, 5.3rem); }
+      .hero-caption { display: none; }
+      .navbar-brand { width: 280px; height: 70px; }
+      .stat-item { padding: 1rem .75rem; }
+      .stat-number { font-size: 1.65rem; }
+      .stat-label { font-size: .58rem; }
+      .section-space { padding-top: 4rem; padding-bottom: 4rem; }
+      .community { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio" aria-label="FordRallyeSport Team - início">
+        <img class="brand-logo" src="images/FRSTeam.png" alt="FordRallyeSport Team">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resultados">Resultados</a></li>
+          <li class="nav-item"><a class="nav-link" href="#competicoes">Competições</a></li>
+          <li class="nav-item"><a class="nav-link" href="#equipa">A equipa</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-race" href="https://frsteamrs.forumeiros.com/forum">Visitar o fórum <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="eyebrow">Sim racing · Portugal</div>
+        <h1>Feitos para<br>correr.<br><span>Nascidos</span><br>para vencer.</h1>
+        <p class="hero-copy">Somos a FordRallyeSport Team. Uma comunidade de pilotos unidos pela paixão pelo rally, pela competição e por cada segundo na estrada.</p>
+        <div class="hero-actions">
+          <a class="btn btn-race" href="#resultados">Ver classificações <i class="bi bi-arrow-down ms-1"></i></a>
+          <a class="btn btn-outline-race" href="https://frsteamrs.forumeiros.com/forum">Junta-te à equipa</a>
+        </div>
+      </div>
+      <span class="hero-caption">Acelera. Compete. Repete.</span>
+    </section>
+
+    <section class="quick-stats" aria-label="Destaques da equipa">
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-4 stat-item">
+            <div class="stat-number">201</div>
+            <div class="stat-label">Pontos · ROC 24/25</div>
+          </div>
+          <div class="col-4 stat-item">
+            <div class="stat-number">#1</div>
+            <div class="stat-label">Classificação de equipas</div>
+          </div>
+          <div class="col-4 stat-item border-0">
+            <div class="stat-number">PT</div>
+            <div class="stat-label">Equipa portuguesa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space" id="resultados">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
+          <div>
+            <div class="section-kicker">No topo da classificação</div>
+            <h2 class="section-title">Resultados</h2>
+          </div>
+          <p class="section-intro mb-0">Acompanhe o desempenho da equipa e dos pilotos nas competições de sim racing.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="panel">
+              <div class="panel-heading">
+                <h3>ROC · Classificação de construtores</h3>
+                <span class="season-tag">Época 2024 / 2025</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-racing align-middle">
+                  <thead><tr><th scope="col">#</th><th scope="col">Equipa</th><th scope="col">Estado</th><th scope="col" class="text-end">Pts</th></tr></thead>
+                  <tbody>
+                    <tr class="is-frs"><td><span class="rank">01</span></td><td class="team-name">FordRallyeSport</td><td><span class="status">Campeão</span></td><td class="points text-end">201</td></tr>
+                    <tr><td><span class="rank">02</span></td><td class="team-name">The Limits US</td><td class="text-secondary">↑ Subida</td><td class="text-end">195</td></tr>
+                    <tr><td><span class="rank">03</span></td><td class="team-name">Blue Rose Team</td><td class="text-secondary">↓ Descida</td><td class="text-end">185</td></tr>
+                    <tr><td><span class="rank">04</span></td><td class="team-name">CTRacing</td><td class="text-secondary">—</td><td class="text-end">188</td></tr>
+                    <tr><td><span class="rank">05</span></td><td class="team-name">PTRacing</td><td class="text-secondary">—</td><td class="text-end">160</td></tr>
+                    <tr><td><span class="rank">06</span></td><td class="team-name">SportTeam</td><td class="text-secondary">—</td><td class="text-end">150</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="px-4 py-3 border-top" style="border-color: var(--line) !important">
+                <span class="text-secondary" style="font-size:.68rem">C — Campeão &nbsp; · &nbsp; ↑ Subida de posição &nbsp; · &nbsp; ↓ Descida de posição</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="panel">
+              <div class="panel-heading"><h3>Campeonato Rallys Portugal</h3><span class="season-tag">Equipas</span></div>
+              <div class="table-responsive">
+                <table class="table table-racing align-middle">
+                  <thead><tr><th scope="col">#</th><th scope="col">Equipa</th><th scope="col" class="text-end">Pts</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="rank">01</span></td><td class="team-name">RS Motorsport SRC</td><td class="points text-end">113</td></tr>
+                    <tr><td><span class="rank">02</span></td><td class="team-name">AZR Motorsport</td><td class="text-end">90</td></tr>
+                    <tr><td><span class="rank">03</span></td><td class="team-name">AZR Black</td><td class="text-end">89</td></tr>
+                    <tr><td><span class="rank">04</span></td><td class="team-name">RS Motorsport SRC</td><td class="text-end">68</td></tr>
+                    <tr class="is-frs"><td><span class="rank">12</span></td><td class="team-name">FRS T7 Team</td><td class="points text-end">18</td></tr>
+                    <tr class="is-frs"><td><span class="rank">14</span></td><td class="team-name">T7 FRS Team</td><td class="points text-end">10</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space pt-0" id="competicoes">
+      <div class="container">
+        <div class="mb-4">
+          <div class="section-kicker">Onde competimos</div>
+          <h2 class="section-title">As nossas pistas</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <article class="competition-card" data-mark="01">
+              <div class="competition-icon"><i class="bi bi-trophy"></i></div>
+              <div><h3>ROC</h3><p>Race of Champions · Rally virtual</p><a class="competition-link" href="#resultados">Ver resultados <i class="bi bi-arrow-right ms-1"></i></a></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="competition-card" data-mark="02">
+              <div class="competition-icon"><i class="bi bi-sign-turn-right"></i></div>
+              <div><h3>Virtual World Rally</h3><p>Campeonato de rally · Richard Burns Rally</p><a class="competition-link" href="https://frsteamrs.forumeiros.com/forum">Saber mais <i class="bi bi-arrow-right ms-1"></i></a></div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="competition-card" data-mark="03">
+              <div class="competition-icon"><i class="bi bi-speedometer"></i></div>
+              <div><h3>GT3 Challenge</h3><p>Competição de velocidade · Live for Speed</p><a class="competition-link" href="https://frsteamrs.forumeiros.com/forum">Saber mais <i class="bi bi-arrow-right ms-1"></i></a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-5" id="equipa">
+      <div class="container">
+        <div class="community d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+          <div>
+            <div class="section-kicker mb-2">A comunidade FRS</div>
+            <h2 class="mb-2">A próxima etapa começa contigo.</h2>
+            <p>Entra no nosso fórum, acompanha as novidades da equipa e encontra outros pilotos apaixonados por sim racing.</p>
+          </div>
+          <a class="btn btn-race flex-shrink-0" href="https://frsteamrs.forumeiros.com/forum">Explorar o fórum <i class="bi bi-arrow-up-right ms-1"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-5 py-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div>
+        <div class="footer-brand">FordRallyeSport Team</div>
+        <div class="footer-copy mt-1">Uma equipa. Uma paixão. Sempre a fundo.</div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a class="footer-link" href="https://frsteamrs.forumeiros.com/forum">Fórum</a>
+        <a class="footer-link" href="https://frsteamrs.forumeiros.com/">Portal</a>
+        <a class="social-link" href="https://frsteamrs.forumeiros.com/forum" aria-label="Comunidade FRS"><i class="bi bi-chat-dots"></i></a>
+      </div>
+      <div class="footer-copy">© FordRallyeSport Team</div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
